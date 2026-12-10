@@ -143,3 +143,33 @@ def train(smoke: bool = False, run: str = ""):
     if not smoke:
         open(f"{out}/DONE", "w").write(str(int(time.time())))
     vol.commit()
+
+
+@app.function(image=image, volumes={"/vol": vol}, cpu=8, memory=131072, timeout=2 * 3600, retries=0)
+def merge(run: str = "full", adapter_subdir: str = ""):
+    """Halo's own export path for a text_only_model LoRA run: merge-peft-adapters folds the adapter into the base in
+    memory (a text_only_model adapter's keys are the CausalLM class's, which only the in-memory load maps; the streaming
+    merge refuses them), then reattach-vision-tower restores the multimodal layout (vision tower, base MTP head,
+    processor files) so the result serves exactly like Qwen/Qwen3.8-27B (vllm serve ... --language-model-only)."""
+    import json
+    import os
+    import shutil
+
+    vol.reload()
+    adapter = f"/vol/halo-sft/{run}" + (f"/{adapter_subdir}" if adapter_subdir else "")
+    if not os.path.exists(f"{adapter}/adapter_model.safetensors"):
+        raise SystemExit(f"no adapter_model.safetensors in {adapter}: {sorted(os.listdir(adapter))}")
+    print("adapter_config:", json.load(open(f"{adapter}/adapter_config.json")), flush=True)
+    text_out, full_out = f"/vol/halo-sft/{run}-merged-text", f"/vol/halo-sft/{run}-merged"
+    for d in (text_out, full_out):
+        shutil.rmtree(d, ignore_errors=True)
+    sh(["python", "scripts/after_training/merge_peft_adapters.py", "--adapter_dir", adapter, "--output_dir", text_out])
+    sh(["python", "scripts/after_training/reattach_vision_tower.py", "--input_dir", text_out, "--model_id", MODEL,
+        "--output_dir", full_out])
+    shutil.rmtree(text_out, ignore_errors=True)
+    cfg = json.load(open(f"{full_out}/config.json"))
+    base = json.load(open(f"{MODEL}/config.json"))
+    print("merged architectures:", cfg.get("architectures"), "base:", base.get("architectures"), flush=True)
+    print("merged files:", sorted(os.listdir(full_out)), flush=True)
+    open(f"{full_out}/MERGED_DONE", "w").write("1")
+    vol.commit()
