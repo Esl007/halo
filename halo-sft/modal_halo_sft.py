@@ -63,13 +63,17 @@ def prep():
     and end at <|im_end|>, and no tool output / user / system text may be trained."""
     import shutil
 
-    from datasets import load_from_disk
+    from datasets import load_dataset, load_from_disk
     from transformers import AutoTokenizer
 
     out = "/vol/halo-sft/data-baked"
     for src, dst in (("/workspace/data", out), ("/workspace/data-smoke", "/vol/halo-sft/data-smoke-baked")):
+        # prepare_dataset.py reads a local directory only as a save_to_disk Dataset/DatasetDict: the two JSONL files
+        # become one DatasetDict, rows unchanged, train/test split kept
+        dd = f"/tmp/{Path(src).name}-dd"
+        load_dataset("json", data_files={"train": f"{src}/train.jsonl", "test": f"{src}/test.jsonl"}).save_to_disk(dd)
         shutil.rmtree(dst, ignore_errors=True)
-        sh(["python", "scripts/before_training/prepare_dataset.py", "--input", src, "--output", dst, *PREP_KNOBS])
+        sh(["python", "scripts/before_training/prepare_dataset.py", "--input", dd, "--output", dst, *PREP_KNOBS])
     vol.commit()
 
     tok = AutoTokenizer.from_pretrained(MODEL)
