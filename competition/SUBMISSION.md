@@ -37,7 +37,7 @@ dist3 0.3 -> 17.0, lookalike 1.7 -> 21.0, clone 0.7 -> 22.7, distractors 1.0 -> 
 ## How to reproduce
 
 ```bash
-cd cartographer-halo/cart-eval && python scripts/halo_eval.py --model HFUSER/qwen3.8-27b-cartographer-halo --seed 0
+cd cartographer-halo/cart-eval && python scripts/halo_eval.py --model Esl007/qwen3.8-27b-cartographer-halo --seed 0
 ```
 
 One GPU node with vLLM (we measured on H200); run it for seeds 0, 1 and 2, and with `--model Qwen/Qwen3.8-27B` for the

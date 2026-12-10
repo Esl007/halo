@@ -15,7 +15,7 @@ datasets:
 # Qwen3.8-27B · thinking-off repo repair (Halo SFT)
 
 **Made for the White Circle Halo Competition** (track `ft-hf`). Post-trained with [Halo](https://github.com/whitecircle/halo)
-1.3.1. Team lead: @Esl007. Writeup: {WRITEUP_URL}
+1.3.1. Team lead: @Esl007. Writeup: https://huggingface.co/spaces/Esl007/cartographer-halo
 
 A LoRA SFT of `Qwen/Qwen3.8-27B`, merged into the base and exported with Halo's own tools (`merge_peft_adapters.py`,
 then `reattach_vision_tower.py`), so it has the base's architecture (`Qwen3_5ForConditionalGeneration`) and serves the
@@ -38,7 +38,7 @@ Per-kind results, the eval command and the method are in the writeup and in the 
 Serve with thinking off, the way it was trained and evaluated:
 
 ```bash
-vllm serve {HF_MODEL} --served-model-name Qwen/Qwen3.8-27B --language-model-only \
+vllm serve Esl007/qwen3.8-27b-cartographer-halo --served-model-name Qwen/Qwen3.8-27B --language-model-only \
   --enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 --max-model-len 131072
 # requests: "chat_template_kwargs": {"enable_thinking": false}, temperature 0.7, top_p 0.8, top_k 20,
 #           presence_penalty 1.5 (the model card's instruct settings)

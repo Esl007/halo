@@ -100,7 +100,7 @@ modal run halo-sft/modal_halo_sft.py::train
 modal run halo-sft/modal_halo_sft.py::merge --run full --adapter-subdir checkpoint-207
 # on any H200 node instead: halo launch sft halo-sft/qwen3.8-27b-cartographer-lora.yaml -n 1
 # eval (one GPU node with vLLM; 3 seeds per model)
-cd cartographer-halo/cart-eval && python scripts/halo_eval.py --model {HF_MODEL} --seed 0
+cd cartographer-halo/cart-eval && python scripts/halo_eval.py --model Esl007/qwen3.8-27b-cartographer-halo --seed 0
 ```
 
 ## Third-party materials
