@@ -2,6 +2,8 @@
 
 White Circle Halo Competition · track `ft-hf` · model `Qwen/Qwen3.8-27B` · Team lead: @Esl007
 
+Model: [Easy009/qwen3.8-27b-cartographer-halo](https://huggingface.co/Easy009/qwen3.8-27b-cartographer-halo) · Training data: [Easy009/cartographer-halo-lessons](https://huggingface.co/datasets/Easy009/cartographer-halo-lessons) · Code: [github.com/Esl007/halo, branch work](https://github.com/Esl007/halo/tree/work) · Agent trajectories: [Easy009/cartographer-halo-trajectories](https://huggingface.co/datasets/Easy009/cartographer-halo-trajectories)
+
 ## What and why
 
 Qwen3.8-27B is a strong agent with thinking on, but thinking costs tens of thousands of tokens per task. With thinking
@@ -115,7 +117,7 @@ cd cartographer-halo/cart-eval && python scripts/halo_eval.py --model Easy009/qw
 ## Platforms used
 
 - **Modal:** all serving, training and evaluation on our own bf16 GPUs (H100/H200): vLLM servers for self-imitation
-  data and the exams, the pre-Halo SFT and GRPO runs, and the Halo SFT run, merge and exam. About $218 of
+  data and the exams, the pre-Halo SFT and GRPO runs, and the Halo SFT run, merge and exam. About $219 of
   Modal credit.
 - **Nebius Token Factory:** the thinking-on teacher (Qwen3.8-27B) for the 135 teacher lessons, and the early capability
   mapping runs. About $99 of credit.
