@@ -1,0 +1,58 @@
+{
+  "name": "qwen-think-off-grpo",
+  "purpose": "GRPO ROLLOUTS ONLY (scripts/halo_grpo.py rounds): the judged think-off sheet with UNTRUNCATED sampling at temperature 1.0 and no penalties, so the sampling distribution equals the model distribution whose log-probs vLLM returns and the trainer recomputes. Eval, gate and the held-out test keep qwen-think-off-modal.json (maker's think-off sampling).",
+  "provider": "modal",
+  "model": "Qwen/Qwen3.8-27B",
+  "precision": "bf16 (own vLLM serving on Modal H100, VERIFIED.md 2026-12-04)",
+  "request": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": -1,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "harness": {
+    "max_tokens": 16384,
+    "retry_max_tokens": 0,
+    "read_timeout_s": 1200,
+    "tool_budget": 60,
+    "per_turn": 8,
+    "keep_reasoning": false,
+    "trunc_continue": true,
+    "episode_cap_usd": 0.8,
+    "episode_wall_s": 1800,
+    "stall_rule": false,
+    "system_prompt": "cartographer-province-vi-native"
+  },
+  "expect": {
+    "reasoning": false
+  },
+  "sources": {
+    "provider": "our choice 2026-12-05: the gate eval must compare base vs sft1 on the SAME serving stack (same precision, parser, template), or the comparison confounds training with provider. Serving recipe verified 2026-12-04 (modal-serve/VERIFIED.md)",
+    "model": "competition track ft-hf, chosen 2026-12-03",
+    "precision": "bf16 weights on the qwen38-weights volume; this is also the precision judges will see",
+    "temperature": "GRPO design decision 2026-12-08 (algorithm research): rollouts must sample the untruncated model distribution - the Nebius SWE DAPO paper (arXiv 2508.03501) saw training degrade after 5-10 iterations with top_k/min_p on, because truncation breaks the importance-sampling ratio; eval keeps the maker's settings",
+    "top_p": "GRPO design decision 2026-12-08 (algorithm research): rollouts must sample the untruncated model distribution - the Nebius SWE DAPO paper (arXiv 2508.03501) saw training degrade after 5-10 iterations with top_k/min_p on, because truncation breaks the importance-sampling ratio; eval keeps the maker's settings",
+    "top_k": "GRPO design decision 2026-12-08 (algorithm research): rollouts must sample the untruncated model distribution - the Nebius SWE DAPO paper (arXiv 2508.03501) saw training degrade after 5-10 iterations with top_k/min_p on, because truncation breaks the importance-sampling ratio; eval keeps the maker's settings",
+    "min_p": "GRPO design decision 2026-12-08 (algorithm research): rollouts must sample the untruncated model distribution - the Nebius SWE DAPO paper (arXiv 2508.03501) saw training degrade after 5-10 iterations with top_k/min_p on, because truncation breaks the importance-sampling ratio; eval keeps the maker's settings",
+    "presence_penalty": "GRPO design decision 2026-12-08 (algorithm research): rollouts must sample the untruncated model distribution - the Nebius SWE DAPO paper (arXiv 2508.03501) saw training degrade after 5-10 iterations with top_k/min_p on, because truncation breaks the importance-sampling ratio; eval keeps the maker's settings; a penalty reshapes the sampling distribution away from the model's log-probs",
+    "repetition_penalty": "1.0 = off (maker's value; also required for unbiased GRPO ratios)",
+    "chat_template_kwargs": "model card: thinking is ON by default; turn it off with chat_template_kwargs enable_thinking=False. Sent explicitly so we never depend on a provider's silent default again (Nebius turned thinking off whenever tools were sent)",
+    "max_tokens": "our choice 2026-12-05: on our own serving, prompt+output share max_model_len (131072). 16384 output is ~3x the largest think-off reply seen; a cut reply is continued (trunc_continue). The 65536 value 400-ed against the old 32768 server limit - gate run 3",
+    "retry_max_tokens": "our choice: 0 = no re-send at a bigger cap (the old 16k->32k re-send paid for the cut reply twice)",
+    "read_timeout_s": "our choice: 1200 s so long replies are not faked into failures (60 s did that, fixed 2026-12-03); must equal DEFAULT_READ_TIMEOUT_S in client.py, pre-flight checks",
+    "tool_budget": "our choice, evidence-based 2026-12-04: of all 56 passing attempts ever recorded (stages A/B/C/R, results/halo-map.sqlite), every one except a single temperature-0 outlier (96) used at most 53 calls; 60 covers 55/56. At 150 with no stall rule a failing attempt re-sends a growing conversation ~148 times (~$0.88 list each, measured cmp run 1); 60 cuts that ~80% without handicapping passes. Reviewer-recommended (both reviews, 2026-12-04)",
+    "per_turn": "our choice: up to 8 tool calls per reply, so batching reads is never penalised (Stage A fairness check)",
+    "keep_reasoning": "not applicable with thinking off (no reasoning to send back)",
+    "trunc_continue": "our choice: a reply cut at the length cap is a server limit, not a task failure; the model is told to continue (4 cuts end the attempt, graded on its end state). Reviewer-agreed 2026-12-04",
+    "episode_cap_usd": "our choice, evidence-based 2026-12-04: at tool budget 60, the 25 episodes of cmp run 2 (results/halo-compare.sqlite) cost $0.184 list on average, max $0.410; $0.80 is ~2x the measured max, a pure infrastructure stop. Also the reservation unit: at $1.50 the guard stranded money and refused 7 affordable attempts in run 2",
+    "episode_wall_s": "our choice: 30 min per attempt from GRPO round 2 (round 1: 3600 s; 1 of 255 attempts passed after 30 min, the 60-min tail cost ~20 min of idle GPU per round)",
+    "stall_rule": "off: both reviewers (2026-12-04) said an outside stop rule must not shape official numbers",
+    "system_prompt": "Cartographer Province VI standard repo-repair prompt, unchanged from the frozen entry; any extra line is a named arm, recorded in the run config",
+    "preflight": "full preflight.py is Nebius-wired; the gate script (scripts/halo_gate.py) runs an inline endpoint check per arm before any episode: /v1/models name, zero reasoning with thinking off, a structured tool call, and LAST_REQUEST matching this sheet's request block"
+  }
+}

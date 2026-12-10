@@ -1,0 +1,58 @@
+{
+  "name": "qwen-eval",
+  "purpose": "Qwen3.8-27B thinking OFF at maker's instruct settings, for the JUDGED eval (scripts/halo_eval.py): judges serve base or checkpoint in bf16 with local vLLM. Identical to qwen-think-off-modal except episode_cap_usd (5.0: a pure runaway stop, never a grader).",
+  "provider": "self-hosted vLLM (the eval command boots its own server on the judges' node)",
+  "model": "Qwen/Qwen3.8-27B",
+  "precision": "bf16 (own vLLM server, --language-model-only; the judged scores never come from a quantized API)",
+  "request": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "harness": {
+    "max_tokens": 16384,
+    "retry_max_tokens": 0,
+    "read_timeout_s": 1200,
+    "tool_budget": 60,
+    "per_turn": 8,
+    "keep_reasoning": false,
+    "trunc_continue": true,
+    "episode_cap_usd": 5.0,
+    "episode_wall_s": 3600,
+    "stall_rule": false,
+    "system_prompt": "cartographer-province-vi-native"
+  },
+  "expect": {
+    "reasoning": false
+  },
+  "sources": {
+    "provider": "our choice 2026-12-06: this sheet is executed by scripts/halo_eval.py, which boots its own vLLM server on whatever node runs the eval command (base and checkpoint on the same stack); Modal is just where we happen to rent the GPU.",
+    "model": "competition track ft-hf, chosen 2026-12-03",
+    "precision": "our choice 2026-12-06: bf16 weights served by the vLLM server that scripts/halo_eval.py boots on whatever node runs the eval command (the precision judges will see); Modal is just where we happen to rent the GPU.",
+    "temperature": "Qwen3.8-27B model card, instruct (non-thinking) mode: temperature=0.7 (fetched 2026-12-04)",
+    "top_p": "model card, instruct mode: top_p=0.80",
+    "top_k": "model card, instruct mode: top_k=20 (card passes it in extra_body)",
+    "min_p": "model card, instruct mode: min_p=0.0",
+    "presence_penalty": "model card, instruct mode: presence_penalty=1.5 (card: 0-2 reduces endless repetition)",
+    "repetition_penalty": "model card: repetition_penalty=1.0",
+    "chat_template_kwargs": "model card: thinking is ON by default; turn it off with chat_template_kwargs enable_thinking=False. Sent explicitly so we never depend on a provider's silent default again (Nebius turned thinking off whenever tools were sent)",
+    "max_tokens": "our choice 2026-12-05: on our own serving, prompt+output share max_model_len (131072). 16384 output is ~3x the largest think-off reply seen; a cut reply is continued (trunc_continue). The 65536 value 400-ed against the old 32768 server limit - gate run 3",
+    "retry_max_tokens": "our choice: 0 = no re-send at a bigger cap (the old 16k->32k re-send paid for the cut reply twice)",
+    "read_timeout_s": "our choice: 1200 s so long replies are not faked into failures (60 s did that, fixed 2026-12-03); must equal DEFAULT_READ_TIMEOUT_S in client.py, pre-flight checks",
+    "tool_budget": "our choice, evidence-based 2026-12-04: of all 56 passing attempts ever recorded (stages A/B/C/R, results/halo-map.sqlite), every one except a single temperature-0 outlier (96) used at most 53 calls; 60 covers 55/56. At 150 with no stall rule a failing attempt re-sends a growing conversation ~148 times (~$0.88 list each, measured cmp run 1); 60 cuts that ~80% without handicapping passes. Reviewer-recommended (both reviews, 2026-12-04)",
+    "per_turn": "our choice: up to 8 tool calls per reply, so batching reads is never penalised (Stage A fairness check)",
+    "keep_reasoning": "not applicable with thinking off (no reasoning to send back)",
+    "trunc_continue": "our choice: a reply cut at the length cap is a server limit, not a task failure; the model is told to continue (4 cuts end the attempt, graded on its end state). Reviewer-agreed 2026-12-04",
+    "episode_cap_usd": "our choice, evidence-based 2026-12-06: in the judged eval the cap must be a pure runaway stop, never a grader. Observed think-off gate episodes reach $0.81 list (1 of 48 was cost_capped at the old $0.8); a think-on compare episode that PASSED cost $1.17; post-training is expected to lengthen genuine episodes (backtracking). tool_budget 60 + per_turn 8 + max_tokens 16384 already bound each episode, so $5.0 (~6x observed think-off max) cannot bite genuine work. The paid-run sheets keep $0.8 as a spend guard on our own credits.",
+    "episode_wall_s": "our choice: 60 min per attempt, an infrastructure stop well above the slowest attempt seen",
+    "stall_rule": "off: both reviewers (2026-12-04) said an outside stop rule must not shape official numbers",
+    "system_prompt": "Cartographer Province VI standard repo-repair prompt, unchanged from the frozen entry; any extra line is a named arm, recorded in the run config",
+    "preflight": "full preflight.py is Nebius-wired; the gate script (scripts/halo_gate.py) runs an inline endpoint check per arm before any episode: /v1/models name, zero reasoning with thinking off, a structured tool call, and LAST_REQUEST matching this sheet's request block"
+  }
+}

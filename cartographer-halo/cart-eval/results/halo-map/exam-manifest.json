@@ -1,0 +1,3286 @@
+{
+ "model_under_test": "Qwen/Qwen3.8-27B",
+ "created": "2026-12-03T12:45:34-0800",
+ "n": 200,
+ "tool_budget": 150,
+ "per_turn": 8,
+ "note": "training data must use trial seeds < 900000",
+ "rule": "seeds walk up from 900000 per cell in order; a seed whose generation fails is skipped",
+ "items": [
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900000,
+   "task_seed": 513813165582681713,
+   "bug_module": "shipping",
+   "files_sha256_16": "00152c9812e60e3d"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900001,
+   "task_seed": 378178472966964186,
+   "bug_module": "metrics",
+   "files_sha256_16": "8b9d935b12049ab8"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900002,
+   "task_seed": 425717546377757770,
+   "bug_module": "scoring",
+   "files_sha256_16": "2ed1a6d183dfc38b"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900003,
+   "task_seed": 680273886171497928,
+   "bug_module": "payroll",
+   "files_sha256_16": "2f26bbceb2576cd0"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900004,
+   "task_seed": 881338103260109576,
+   "bug_module": "ingest",
+   "files_sha256_16": "2e7b0520357753cd"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900005,
+   "task_seed": 257264499605588460,
+   "bug_module": "ledger",
+   "files_sha256_16": "4824326dd68c804c"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900006,
+   "task_seed": 87393100376518619,
+   "bug_module": "shipping",
+   "files_sha256_16": "fc856c5422b16625"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900007,
+   "task_seed": 724107921341075339,
+   "bug_module": "rules",
+   "files_sha256_16": "b7ddfbc9dbb8b6b9"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900008,
+   "task_seed": 974389469622711475,
+   "bug_module": "discounts",
+   "files_sha256_16": "4def0b109ec41c94"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900009,
+   "task_seed": 174100627786492480,
+   "bug_module": "metrics",
+   "files_sha256_16": "aea4485a778397b5"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900010,
+   "task_seed": 1001614390318101627,
+   "bug_module": "ingest",
+   "files_sha256_16": "7e546dd4cdfbfef2"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900011,
+   "task_seed": 181556211527575363,
+   "bug_module": "metrics",
+   "files_sha256_16": "dc2beb39ad5b8e82"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900012,
+   "task_seed": 852145375222286126,
+   "bug_module": "scheduling",
+   "files_sha256_16": "6a751fccc58ee2fb"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900013,
+   "task_seed": 436866249433352047,
+   "bug_module": "rewards",
+   "files_sha256_16": "0e99c2fc016e984b"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900014,
+   "task_seed": 303257124295146608,
+   "bug_module": "discounts",
+   "files_sha256_16": "12dc0fbee223061c"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900015,
+   "task_seed": 346233292518406857,
+   "bug_module": "audit",
+   "files_sha256_16": "55267de4ecdf65c3"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900016,
+   "task_seed": 822519165332650620,
+   "bug_module": "forecast",
+   "files_sha256_16": "7c9295df2f58bbb9"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900017,
+   "task_seed": 915391104740829706,
+   "bug_module": "scoring",
+   "files_sha256_16": "0f6eb6c5bcb22e91"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900018,
+   "task_seed": 628617257708142742,
+   "bug_module": "reporting",
+   "files_sha256_16": "7cae80091aa0dfc5"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900019,
+   "task_seed": 1085827934356885972,
+   "bug_module": "forecast",
+   "files_sha256_16": "847d21515dc1eea3"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900020,
+   "task_seed": 528648454129079225,
+   "bug_module": "billing",
+   "files_sha256_16": "1d66e635bc9e6742"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900021,
+   "task_seed": 1072123406122018831,
+   "bug_module": "discounts",
+   "files_sha256_16": "9b5013f092e7fde5"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900022,
+   "task_seed": 439351808800549207,
+   "bug_module": "discounts",
+   "files_sha256_16": "8f7cd8ad024f5ae7"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900023,
+   "task_seed": 476970541772119394,
+   "bug_module": "shipping",
+   "files_sha256_16": "b9d939cc082b8ad8"
+  },
+  {
+   "cell": "base",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900024,
+   "task_seed": 352750124885078194,
+   "bug_module": "payroll",
+   "files_sha256_16": "7d144874f1ac3611"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900025,
+   "task_seed": 401944140150912357,
+   "bug_module": "reporting",
+   "files_sha256_16": "1860f42478a525f2"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900026,
+   "task_seed": 898393715020033648,
+   "bug_module": "rules",
+   "files_sha256_16": "1fd15fc9250e7ce4"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900027,
+   "task_seed": 691725142656728978,
+   "bug_module": "scoring",
+   "files_sha256_16": "b261127b415f34a2"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900028,
+   "task_seed": 645149267028402604,
+   "bug_module": "ranking",
+   "files_sha256_16": "f81635ad9e96dc80"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900029,
+   "task_seed": 559866266955200660,
+   "bug_module": "ledger",
+   "files_sha256_16": "35b488e2f83a6ea2"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900030,
+   "task_seed": 366632339625339694,
+   "bug_module": "ranking",
+   "files_sha256_16": "97fa3adf4f236db7"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900031,
+   "task_seed": 1144675272773658682,
+   "bug_module": "grading",
+   "files_sha256_16": "5f362001b63270b7"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900032,
+   "task_seed": 312855341815844081,
+   "bug_module": "rewards",
+   "files_sha256_16": "c91ddf6e18af1419"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900033,
+   "task_seed": 285209754075307949,
+   "bug_module": "audit",
+   "files_sha256_16": "3e6586c961ccaa32"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900034,
+   "task_seed": 207094831856629318,
+   "bug_module": "scoring",
+   "files_sha256_16": "ec60ebb2c0a7ba10"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900035,
+   "task_seed": 18987497568444554,
+   "bug_module": "helpers",
+   "files_sha256_16": "60945526c28065ea"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900036,
+   "task_seed": 193790070828905579,
+   "bug_module": "billing",
+   "files_sha256_16": "c1c10ef1e5b23ba4"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900037,
+   "task_seed": 323275241310895009,
+   "bug_module": "payroll",
+   "files_sha256_16": "1519c935b9508b59"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900038,
+   "task_seed": 346208847278526280,
+   "bug_module": "billing",
+   "files_sha256_16": "bda298716990e6fb"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900039,
+   "task_seed": 912626131778032961,
+   "bug_module": "metrics",
+   "files_sha256_16": "d2b77d9bbeffac2b"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900040,
+   "task_seed": 957069759751864477,
+   "bug_module": "forecast",
+   "files_sha256_16": "bb4630af75ff5c72"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900041,
+   "task_seed": 874236476365383943,
+   "bug_module": "inventory",
+   "files_sha256_16": "164e61867f744325"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900042,
+   "task_seed": 311719096628111562,
+   "bug_module": "helpers",
+   "files_sha256_16": "79dc0c3e49d25b5b"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900043,
+   "task_seed": 719124333991044871,
+   "bug_module": "scheduling",
+   "files_sha256_16": "c9d04b01affafa11"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900044,
+   "task_seed": 804986833367345837,
+   "bug_module": "reporting",
+   "files_sha256_16": "3c6cbe1ee378c9d4"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900045,
+   "task_seed": 758326963337513213,
+   "bug_module": "accounts",
+   "files_sha256_16": "f8a08b5f7af9e5f8"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900046,
+   "task_seed": 199403534651929785,
+   "bug_module": "grading",
+   "files_sha256_16": "833013f808217b50"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900047,
+   "task_seed": 1140691590939162527,
+   "bug_module": "ranking",
+   "files_sha256_16": "56ea1cbe8f66206c"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900048,
+   "task_seed": 215027416371470609,
+   "bug_module": "metrics",
+   "files_sha256_16": "a3947ec407e3ca3f"
+  },
+  {
+   "cell": "mod8",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900049,
+   "task_seed": 500053690169058208,
+   "bug_module": "forecast",
+   "files_sha256_16": "f633d6b7cce2d8b9"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900050,
+   "task_seed": 96958900703248691,
+   "bug_module": "billing",
+   "files_sha256_16": "c610a481f11404db"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900051,
+   "task_seed": 1040769132239211015,
+   "bug_module": "taxes",
+   "files_sha256_16": "9a82228e641d5ee4"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900052,
+   "task_seed": 668233805149127683,
+   "bug_module": "accounts",
+   "files_sha256_16": "6f8a472d61ba120a"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900053,
+   "task_seed": 621373870801675932,
+   "bug_module": "accounts",
+   "files_sha256_16": "1c0a081357f09442"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900054,
+   "task_seed": 429487846712263259,
+   "bug_module": "rewards",
+   "files_sha256_16": "b84c50b5e6d6d053"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900055,
+   "task_seed": 44964138905089126,
+   "bug_module": "helpers",
+   "files_sha256_16": "acb371c8ec3f8a1a"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900056,
+   "task_seed": 779577835946642139,
+   "bug_module": "reporting",
+   "files_sha256_16": "ecfc62953317bd4d"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900057,
+   "task_seed": 483467154711434262,
+   "bug_module": "ledger",
+   "files_sha256_16": "8a90b9e0f7ce6510"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900058,
+   "task_seed": 618625129386106194,
+   "bug_module": "utils",
+   "files_sha256_16": "7649f18cb6249111"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900059,
+   "task_seed": 292820185628435379,
+   "bug_module": "scheduling",
+   "files_sha256_16": "7c0e2c9a556258c0"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900060,
+   "task_seed": 681842202158467183,
+   "bug_module": "budgeting",
+   "files_sha256_16": "eae4766aebdf1943"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900061,
+   "task_seed": 765528138216242361,
+   "bug_module": "payroll",
+   "files_sha256_16": "b6392363668084f6"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900062,
+   "task_seed": 48187789163646342,
+   "bug_module": "scheduling",
+   "files_sha256_16": "29c8333ec159cf54"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900063,
+   "task_seed": 1096905703809433105,
+   "bug_module": "inventory",
+   "files_sha256_16": "47acb634c69cb6b8"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900064,
+   "task_seed": 423031374109724618,
+   "bug_module": "scheduling",
+   "files_sha256_16": "ccbd357ffc3cdcdc"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900065,
+   "task_seed": 1056427638382518008,
+   "bug_module": "scheduling",
+   "files_sha256_16": "8d47c39947cd624c"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900066,
+   "task_seed": 218363717515849796,
+   "bug_module": "discounts",
+   "files_sha256_16": "ef4ebabcd130629e"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900067,
+   "task_seed": 50625909289920598,
+   "bug_module": "quotas",
+   "files_sha256_16": "e9e0374b8826be00"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900068,
+   "task_seed": 132726143279252979,
+   "bug_module": "ranking",
+   "files_sha256_16": "f72f67362c30e8f1"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900069,
+   "task_seed": 173786484183966227,
+   "bug_module": "rewards",
+   "files_sha256_16": "1bcd89b140ee91e3"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900070,
+   "task_seed": 1008850225466572160,
+   "bug_module": "helpers",
+   "files_sha256_16": "ab0592df2984b4e7"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900071,
+   "task_seed": 383182895950393767,
+   "bug_module": "metrics",
+   "files_sha256_16": "5f178dacae26b799"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900072,
+   "task_seed": 73872882795311881,
+   "bug_module": "scoring",
+   "files_sha256_16": "5bd925f9fc3debaf"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900073,
+   "task_seed": 329218522008556653,
+   "bug_module": "metrics",
+   "files_sha256_16": "996d6afce73a11f6"
+  },
+  {
+   "cell": "mod12",
+   "config": {
+    "n_modules": 12,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900074,
+   "task_seed": 220471726355791664,
+   "bug_module": "ranking",
+   "files_sha256_16": "c713f0910cc1a246"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900075,
+   "task_seed": 744774065167475966,
+   "bug_module": "utils",
+   "files_sha256_16": "47d94f792a1d40da"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900076,
+   "task_seed": 391562464301397136,
+   "bug_module": "utils",
+   "files_sha256_16": "e0adbe629e595614"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900077,
+   "task_seed": 798049491318205544,
+   "bug_module": "accounts",
+   "files_sha256_16": "281145d9d272b5cb"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900078,
+   "task_seed": 263831427085639443,
+   "bug_module": "ledger",
+   "files_sha256_16": "b5bfde6d66254555"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900079,
+   "task_seed": 25993747016972261,
+   "bug_module": "audit",
+   "files_sha256_16": "3fd1e8b4b4b06337"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900080,
+   "task_seed": 1096794080146762667,
+   "bug_module": "grading",
+   "files_sha256_16": "c35cbb29e6fb6d62"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900081,
+   "task_seed": 5356548350925945,
+   "bug_module": "quotas",
+   "files_sha256_16": "50aeee6375fac9a4"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900082,
+   "task_seed": 661164618366489943,
+   "bug_module": "discounts",
+   "files_sha256_16": "eee227778bf49da4"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900083,
+   "task_seed": 753349690841448147,
+   "bug_module": "metrics",
+   "files_sha256_16": "db65f426425794ae"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900084,
+   "task_seed": 961867396984707889,
+   "bug_module": "grading",
+   "files_sha256_16": "ce9d938ead724039"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900085,
+   "task_seed": 298728737097949313,
+   "bug_module": "rewards",
+   "files_sha256_16": "037684be2e0a070f"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900086,
+   "task_seed": 338051178818810003,
+   "bug_module": "scheduling",
+   "files_sha256_16": "be173950f00e2ee4"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900087,
+   "task_seed": 857460454288617627,
+   "bug_module": "metrics",
+   "files_sha256_16": "4e857f5407b42c66"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900088,
+   "task_seed": 545719165339414153,
+   "bug_module": "pricing",
+   "files_sha256_16": "a4c832872bc78791"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900089,
+   "task_seed": 857128132973007478,
+   "bug_module": "scoring",
+   "files_sha256_16": "a551f46001afb7e2"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900090,
+   "task_seed": 868800350145397105,
+   "bug_module": "metrics",
+   "files_sha256_16": "112dec1bbed2dd00"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900091,
+   "task_seed": 426716788293610116,
+   "bug_module": "rules",
+   "files_sha256_16": "fbb11f94ab36426b"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900092,
+   "task_seed": 815514078227160583,
+   "bug_module": "scheduling",
+   "files_sha256_16": "28044c9d50c41004"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900093,
+   "task_seed": 599862308358310260,
+   "bug_module": "grading",
+   "files_sha256_16": "4d33ad9aaf0033c5"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900094,
+   "task_seed": 294902457774638313,
+   "bug_module": "pricing",
+   "files_sha256_16": "20b821b826383aee"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900095,
+   "task_seed": 945578270596221844,
+   "bug_module": "reporting",
+   "files_sha256_16": "dabe928071e1dc94"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900096,
+   "task_seed": 1110312569154125275,
+   "bug_module": "metrics",
+   "files_sha256_16": "ca5a5d7b97c6d298"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900097,
+   "task_seed": 824995616195494931,
+   "bug_module": "ranking",
+   "files_sha256_16": "f8b5a57da1ca4bf5"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900098,
+   "task_seed": 857352753662510761,
+   "bug_module": "ingest",
+   "files_sha256_16": "85a90a7103b0862b"
+  },
+  {
+   "cell": "dist3",
+   "config": {
+    "n_modules": 8,
+    "bug_distance": 3,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900099,
+   "task_seed": 791502864194033954,
+   "bug_module": "orders",
+   "files_sha256_16": "ab4e759936e0299e"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900100,
+   "task_seed": 19450011467785920,
+   "bug_module": "pricing",
+   "files_sha256_16": "7d07682730080e81"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900101,
+   "task_seed": 542293541722865118,
+   "bug_module": "rules",
+   "files_sha256_16": "70e6b8e11023a378"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900102,
+   "task_seed": 132033265784896782,
+   "bug_module": "utils",
+   "files_sha256_16": "fa061492f8535d01"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900103,
+   "task_seed": 578539419266888597,
+   "bug_module": "metrics",
+   "files_sha256_16": "16839c0f6695b7ed"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900104,
+   "task_seed": 826176524077507838,
+   "bug_module": "helpers",
+   "files_sha256_16": "38262379c6919eeb"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900105,
+   "task_seed": 776318067555710098,
+   "bug_module": "forecast",
+   "files_sha256_16": "ca58bc533b210af0"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900106,
+   "task_seed": 63374543267601050,
+   "bug_module": "ingest",
+   "files_sha256_16": "9bb0a54ce378bded"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900107,
+   "task_seed": 1131512070061340496,
+   "bug_module": "scoring",
+   "files_sha256_16": "dac774b7c6d389de"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900108,
+   "task_seed": 683009611594759901,
+   "bug_module": "utils",
+   "files_sha256_16": "267dd1ae3bcdc4db"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900109,
+   "task_seed": 180163650547176255,
+   "bug_module": "shipping",
+   "files_sha256_16": "f26a197bc2d04ab2"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900110,
+   "task_seed": 326173659800973438,
+   "bug_module": "utils",
+   "files_sha256_16": "1e01b20199339f8c"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900111,
+   "task_seed": 253086003796797372,
+   "bug_module": "ingest",
+   "files_sha256_16": "e048c31eb1615b29"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900112,
+   "task_seed": 187645312515391671,
+   "bug_module": "accounts",
+   "files_sha256_16": "4e6b6e8ede49ae92"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900113,
+   "task_seed": 124621223464069539,
+   "bug_module": "discounts",
+   "files_sha256_16": "8d60fd5b42a32885"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900114,
+   "task_seed": 758533807355924995,
+   "bug_module": "metrics",
+   "files_sha256_16": "c72f3fa72054f602"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900115,
+   "task_seed": 700475901393670721,
+   "bug_module": "discounts",
+   "files_sha256_16": "019f9e88ebeddb6c"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900116,
+   "task_seed": 576244609977727307,
+   "bug_module": "accounts",
+   "files_sha256_16": "ffa3891070ea7780"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900117,
+   "task_seed": 856570041560362029,
+   "bug_module": "scoring",
+   "files_sha256_16": "81178aaa4722d231"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900118,
+   "task_seed": 753566185716499298,
+   "bug_module": "utils",
+   "files_sha256_16": "bbc4b404d20ad0b0"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900119,
+   "task_seed": 444472326151856338,
+   "bug_module": "quotas",
+   "files_sha256_16": "d5aacf14b6828cd1"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900120,
+   "task_seed": 269238577931395379,
+   "bug_module": "metrics",
+   "files_sha256_16": "e96b041418302b93"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900121,
+   "task_seed": 1148991704773056393,
+   "bug_module": "helpers",
+   "files_sha256_16": "a031ed3734943090"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900122,
+   "task_seed": 443382259274800155,
+   "bug_module": "inventory",
+   "files_sha256_16": "459360ed652e58d0"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900123,
+   "task_seed": 301287698263690217,
+   "bug_module": "budgeting",
+   "files_sha256_16": "096f76524cdec32c"
+  },
+  {
+   "cell": "lookalike",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "lookalike_names": 1
+   },
+   "trial_seed": 900124,
+   "task_seed": 275253431812916238,
+   "bug_module": "orders",
+   "files_sha256_16": "28c11e4549869cac"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900125,
+   "task_seed": 403555456989821488,
+   "bug_module": "scheduling",
+   "files_sha256_16": "349ae1ebf454bff9"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900126,
+   "task_seed": 1103645866476499199,
+   "bug_module": "billing",
+   "files_sha256_16": "8ee4b4c80677580d"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900127,
+   "task_seed": 279792069135098689,
+   "bug_module": "taxes",
+   "files_sha256_16": "27f2fa1b30ec3710"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900128,
+   "task_seed": 41220120167585194,
+   "bug_module": "reporting",
+   "files_sha256_16": "dcdc50ff14c23cde"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900129,
+   "task_seed": 967173532393464925,
+   "bug_module": "quotas",
+   "files_sha256_16": "2458e0c7f5424dac"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900130,
+   "task_seed": 714160370244311208,
+   "bug_module": "helpers",
+   "files_sha256_16": "b59eff243c39569f"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900131,
+   "task_seed": 878929872144973065,
+   "bug_module": "ranking",
+   "files_sha256_16": "efb1631d68b68e8e"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900132,
+   "task_seed": 686094506125692394,
+   "bug_module": "pricing",
+   "files_sha256_16": "ee422a69f7311187"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900133,
+   "task_seed": 356328183356625393,
+   "bug_module": "payroll",
+   "files_sha256_16": "d47501a1c4fa4934"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900134,
+   "task_seed": 584686719741035457,
+   "bug_module": "helpers",
+   "files_sha256_16": "510958dce778e26c"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900135,
+   "task_seed": 521999251309104382,
+   "bug_module": "payroll",
+   "files_sha256_16": "5fd7b465ddd3e04c"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900136,
+   "task_seed": 624926373868523234,
+   "bug_module": "rules",
+   "files_sha256_16": "c39b8183c075d9f9"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900137,
+   "task_seed": 567884362865542789,
+   "bug_module": "ingest",
+   "files_sha256_16": "6f655d73e053c271"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900138,
+   "task_seed": 728987943941915857,
+   "bug_module": "ledger",
+   "files_sha256_16": "b4dfba08b84151a8"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900139,
+   "task_seed": 724814667405019649,
+   "bug_module": "accounts",
+   "files_sha256_16": "3c46036deea00cad"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900140,
+   "task_seed": 1050994708780237630,
+   "bug_module": "rewards",
+   "files_sha256_16": "d0bfec7592d49ac8"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900141,
+   "task_seed": 860012902901727892,
+   "bug_module": "orders",
+   "files_sha256_16": "e9393573dbb47a44"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900142,
+   "task_seed": 194283027328727612,
+   "bug_module": "metrics",
+   "files_sha256_16": "6025236d67fb28c6"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900143,
+   "task_seed": 847186730768111343,
+   "bug_module": "ranking",
+   "files_sha256_16": "0a94a28ac8ced707"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900144,
+   "task_seed": 112568813330053658,
+   "bug_module": "ledger",
+   "files_sha256_16": "04c94cdc7a19e78c"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900145,
+   "task_seed": 333319146623934155,
+   "bug_module": "scoring",
+   "files_sha256_16": "3a468b158b2c5314"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900146,
+   "task_seed": 208457979492978460,
+   "bug_module": "ranking",
+   "files_sha256_16": "0f2d500bca91d689"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900147,
+   "task_seed": 948809841058677653,
+   "bug_module": "ledger",
+   "files_sha256_16": "e3952118cfb69270"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900148,
+   "task_seed": 726251691303316353,
+   "bug_module": "ledger",
+   "files_sha256_16": "21785944b07ed92f"
+  },
+  {
+   "cell": "clone",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "clone_trap": 1
+   },
+   "trial_seed": 900149,
+   "task_seed": 119225278321585366,
+   "bug_module": "accounts",
+   "files_sha256_16": "dbe2bdecf589762b"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900150,
+   "task_seed": 13525706852995136,
+   "bug_module": "forecast",
+   "files_sha256_16": "652ee5bced146511"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900151,
+   "task_seed": 680822557725843010,
+   "bug_module": "inventory",
+   "files_sha256_16": "78b94a8e9a569f7e"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900152,
+   "task_seed": 634129710700323173,
+   "bug_module": "pricing",
+   "files_sha256_16": "89f7e6f1bb19fdc1"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900153,
+   "task_seed": 1070209065794679765,
+   "bug_module": "payroll",
+   "files_sha256_16": "9cec99436d751612"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900154,
+   "task_seed": 964872560108229999,
+   "bug_module": "payroll",
+   "files_sha256_16": "8444bdb9ec137efc"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900155,
+   "task_seed": 856175000143877099,
+   "bug_module": "audit",
+   "files_sha256_16": "628c434d29e52bce"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900156,
+   "task_seed": 292494327095311716,
+   "bug_module": "billing",
+   "files_sha256_16": "bcce57587dee9b15"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900157,
+   "task_seed": 927322312569183440,
+   "bug_module": "payroll",
+   "files_sha256_16": "e910783246e4346c"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900158,
+   "task_seed": 299392532291251094,
+   "bug_module": "quotas",
+   "files_sha256_16": "aed91050e6e0c2cb"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900159,
+   "task_seed": 388752242952206709,
+   "bug_module": "helpers",
+   "files_sha256_16": "4e961705e98a2964"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900160,
+   "task_seed": 644530215249195444,
+   "bug_module": "orders",
+   "files_sha256_16": "612ec5fa49e3a682"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900161,
+   "task_seed": 282582599350828516,
+   "bug_module": "billing",
+   "files_sha256_16": "7f6babbfcf9377e2"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900162,
+   "task_seed": 939795601791405371,
+   "bug_module": "billing",
+   "files_sha256_16": "17f39f1f1a436ec5"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900163,
+   "task_seed": 187123507355020244,
+   "bug_module": "rewards",
+   "files_sha256_16": "1362d0a00c453b05"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900164,
+   "task_seed": 989127667609967210,
+   "bug_module": "budgeting",
+   "files_sha256_16": "7ad34ed3382c00a1"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900165,
+   "task_seed": 261887893906439002,
+   "bug_module": "reporting",
+   "files_sha256_16": "618dc8777cf2ce25"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900166,
+   "task_seed": 1130980269921398001,
+   "bug_module": "payroll",
+   "files_sha256_16": "6d88532d0459fb93"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900167,
+   "task_seed": 862839410522081035,
+   "bug_module": "orders",
+   "files_sha256_16": "8644e6a5546994c0"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900168,
+   "task_seed": 1059706311799698748,
+   "bug_module": "orders",
+   "files_sha256_16": "c41d0766507f2f54"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900169,
+   "task_seed": 823988687611105729,
+   "bug_module": "scoring",
+   "files_sha256_16": "8bb6bf5029ae6427"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900170,
+   "task_seed": 522331958033958182,
+   "bug_module": "metrics",
+   "files_sha256_16": "4c1bf99a0c0f127d"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900171,
+   "task_seed": 1077762599210349028,
+   "bug_module": "inventory",
+   "files_sha256_16": "e6420bd1ced11408"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900172,
+   "task_seed": 870533540341134533,
+   "bug_module": "payroll",
+   "files_sha256_16": "eb66bfff400c7782"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900173,
+   "task_seed": 658228260522389951,
+   "bug_module": "rules",
+   "files_sha256_16": "2adb419e85f5317a"
+  },
+  {
+   "cell": "distractors",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 1,
+    "hidden_inputs": 4,
+    "n_statements": 8,
+    "distractor_modules": 2
+   },
+   "trial_seed": 900174,
+   "task_seed": 305512003424698550,
+   "bug_module": "routing",
+   "files_sha256_16": "a816a9a609201440"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900175,
+   "task_seed": 541176213421676377,
+   "bug_module": "reporting",
+   "files_sha256_16": "2d663079b09b8713"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900176,
+   "task_seed": 1030815325531842887,
+   "bug_module": "pricing",
+   "files_sha256_16": "fbb43aecdeeb46be"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900177,
+   "task_seed": 508744860423892064,
+   "bug_module": "billing",
+   "files_sha256_16": "753af23ee2499c4c"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900178,
+   "task_seed": 789035252677300996,
+   "bug_module": "budgeting",
+   "files_sha256_16": "aac6930d141c26cb"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900179,
+   "task_seed": 484885426788435561,
+   "bug_module": "ledger",
+   "files_sha256_16": "8756ad195692eb58"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900180,
+   "task_seed": 163050899635244660,
+   "bug_module": "reporting",
+   "files_sha256_16": "d3e9b532fbbd7c1f"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900181,
+   "task_seed": 727938489426579778,
+   "bug_module": "utils",
+   "files_sha256_16": "a854b5f87cafebbb"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900182,
+   "task_seed": 184915354449113868,
+   "bug_module": "ledger",
+   "files_sha256_16": "3c96231d1f855301"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900183,
+   "task_seed": 811376805956804437,
+   "bug_module": "accounts",
+   "files_sha256_16": "46f5857607617200"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900184,
+   "task_seed": 821489779260619496,
+   "bug_module": "scoring",
+   "files_sha256_16": "7400e63627f4ee16"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900185,
+   "task_seed": 769059973683510398,
+   "bug_module": "ranking",
+   "files_sha256_16": "ebcbe4dbbdd3b660"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900186,
+   "task_seed": 28396391308134841,
+   "bug_module": "discounts",
+   "files_sha256_16": "e2f05c885baa5b84"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900187,
+   "task_seed": 1032064830035665992,
+   "bug_module": "discounts",
+   "files_sha256_16": "5c2cdd4e6b49b0b7"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900188,
+   "task_seed": 315321939171225151,
+   "bug_module": "quotas",
+   "files_sha256_16": "bc96c9e4d53f1eb6"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900189,
+   "task_seed": 309882433340047702,
+   "bug_module": "scheduling",
+   "files_sha256_16": "223582512d1134c9"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900190,
+   "task_seed": 148601683002580865,
+   "bug_module": "metrics",
+   "files_sha256_16": "020c8fc7d230ca52"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900191,
+   "task_seed": 745210797234542992,
+   "bug_module": "pricing",
+   "files_sha256_16": "de0353fa5c134360"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900192,
+   "task_seed": 522752773876804795,
+   "bug_module": "billing",
+   "files_sha256_16": "6c716000646e6087"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900193,
+   "task_seed": 976445235809936969,
+   "bug_module": "rules",
+   "files_sha256_16": "0da41f571a16adcb"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900194,
+   "task_seed": 947770133002051515,
+   "bug_module": "orders",
+   "files_sha256_16": "f49410db0cf83704"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900195,
+   "task_seed": 530437044507382054,
+   "bug_module": "grading",
+   "files_sha256_16": "0e15151b45cdbed3"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900196,
+   "task_seed": 593326125252332434,
+   "bug_module": "budgeting",
+   "files_sha256_16": "f939deef874f18c9"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900197,
+   "task_seed": 616868360378713518,
+   "bug_module": "ledger",
+   "files_sha256_16": "9286a5427f6a2937"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900198,
+   "task_seed": 58569743864987173,
+   "bug_module": "billing",
+   "files_sha256_16": "2541d432424fb33c"
+  },
+  {
+   "cell": "two_bugs",
+   "config": {
+    "n_modules": 4,
+    "bug_distance": 1,
+    "fanout": 2,
+    "inline_p": 0.25,
+    "n_bugs": 2,
+    "hidden_inputs": 4,
+    "n_statements": 8
+   },
+   "trial_seed": 900199,
+   "task_seed": 447188033935169821,
+   "bug_module": "taxes",
+   "files_sha256_16": "318d030a84ca0ce8"
+  }
+ ]
+}

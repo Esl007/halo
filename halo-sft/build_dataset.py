@@ -16,7 +16,8 @@ import json
 import os
 import sys
 
-EXAM = "/home/tracer_face/halo-comp/cart-eval/results/halo-map/exam-manifest.json"
+EXAM = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cartographer-halo", "cart-eval", "results",
+                    "halo-map", "exam-manifest.json")
 KINDS = {"base", "mod8", "mod12", "dist3", "lookalike", "clone", "distractors", "two_bugs", "v_twobugs8"}
 
 

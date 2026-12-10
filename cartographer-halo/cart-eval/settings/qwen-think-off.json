@@ -1,0 +1,57 @@
+{
+  "name": "qwen-think-off",
+  "purpose": "Qwen3.8-27B with thinking OFF at the maker's recommended instruct settings (the 'before' arm and the fairness arms)",
+  "provider": "nebius",
+  "model": "Qwen/Qwen3.8-27B",
+  "precision": "NVFP4 4-bit (Nebius serverless)",
+  "request": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "harness": {
+    "max_tokens": 65536,
+    "retry_max_tokens": 0,
+    "read_timeout_s": 1200,
+    "tool_budget": 60,
+    "per_turn": 8,
+    "keep_reasoning": false,
+    "trunc_continue": true,
+    "episode_cap_usd": 0.8,
+    "episode_wall_s": 3600,
+    "stall_rule": false,
+    "system_prompt": "cartographer-province-vi-native"
+  },
+  "expect": {
+    "reasoning": false
+  },
+  "sources": {
+    "provider": "our choice: the only Qwen3.8-27B API credit we hold ($73 Nebius, 2026-12-04)",
+    "model": "competition track ft-hf, chosen 2026-12-03",
+    "precision": "Nebius /v1/models lists the model as NVFP4. NOT bf16: numbers from this sheet steer decisions only; official before/after scores come from our own bf16 server",
+    "temperature": "Qwen3.8-27B model card, instruct (non-thinking) mode: temperature=0.7 (fetched 2026-12-04)",
+    "top_p": "model card, instruct mode: top_p=0.80",
+    "top_k": "model card, instruct mode: top_k=20 (card passes it in extra_body)",
+    "min_p": "model card, instruct mode: min_p=0.0",
+    "presence_penalty": "model card, instruct mode: presence_penalty=1.5 (card: 0-2 reduces endless repetition)",
+    "repetition_penalty": "model card: repetition_penalty=1.0",
+    "chat_template_kwargs": "model card: thinking is ON by default; turn it off with chat_template_kwargs enable_thinking=False. Sent explicitly so we never depend on a provider's silent default again (Nebius turned thinking off whenever tools were sent)",
+    "max_tokens": "our choice: card sets no output cap (reasoning up to 262,144). 65,536 so a reply is almost never cut; billing is per generated token, so a high cap costs nothing unless used. Cut replies are counted and reported",
+    "retry_max_tokens": "our choice: 0 = no re-send at a bigger cap (the old 16k->32k re-send paid for the cut reply twice)",
+    "read_timeout_s": "our choice: 1200 s so long replies are not faked into failures (60 s did that, fixed 2026-12-03); must equal DEFAULT_READ_TIMEOUT_S in client.py, pre-flight checks",
+    "tool_budget": "our choice, evidence-based 2026-12-04: of all 56 passing attempts ever recorded (stages A/B/C/R, results/halo-map.sqlite), every one except a single temperature-0 outlier (96) used at most 53 calls; 60 covers 55/56. At 150 with no stall rule a failing attempt re-sends a growing conversation ~148 times (~$0.88 list each, measured cmp run 1); 60 cuts that ~80% without handicapping passes. Reviewer-recommended (both reviews, 2026-12-04)",
+    "per_turn": "our choice: up to 8 tool calls per reply, so batching reads is never penalised (Stage A fairness check)",
+    "keep_reasoning": "not applicable with thinking off (no reasoning to send back)",
+    "trunc_continue": "our choice: a reply cut at the length cap is a server limit, not a task failure; the model is told to continue (4 cuts end the attempt, graded on its end state). Reviewer-agreed 2026-12-04",
+    "episode_cap_usd": "our choice, evidence-based 2026-12-04: at tool budget 60, the 25 episodes of cmp run 2 (results/halo-compare.sqlite) cost $0.184 list on average, max $0.410; $0.80 is ~2x the measured max, a pure infrastructure stop. Also the reservation unit: at $1.50 the guard stranded money and refused 7 affordable attempts in run 2",
+    "episode_wall_s": "our choice: 60 min per attempt, an infrastructure stop well above the slowest attempt seen",
+    "stall_rule": "off: both reviewers (2026-12-04) said an outside stop rule must not shape official numbers",
+    "system_prompt": "Cartographer Province VI standard repo-repair prompt, unchanged from the frozen entry; any extra line is a named arm, recorded in the run config"
+  }
+}

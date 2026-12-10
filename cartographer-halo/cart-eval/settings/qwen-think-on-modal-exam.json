@@ -1,0 +1,58 @@
+{
+  "name": "qwen-think-on-modal-exam",
+  "purpose": "Thinking-ON arm of the official 200-item exam on OUR OWN bf16 vLLM server (Modal H200), same weights and stack as the think-off arms: the same-model thinking-on vs thinking-off comparison. Not a judged arm.",
+  "provider": "self-hosted vLLM on Modal (H200, bf16), base Qwen3.8-27B from /vol/qwen38",
+  "model": "Qwen/Qwen3.8-27B",
+  "precision": "bf16 (own vLLM server, --language-model-only)",
+  "request": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "chat_template_kwargs": {
+      "enable_thinking": true,
+      "preserve_thinking": true
+    }
+  },
+  "harness": {
+    "max_tokens": 65536,
+    "retry_max_tokens": 0,
+    "read_timeout_s": 1200,
+    "tool_budget": 60,
+    "per_turn": 8,
+    "keep_reasoning": true,
+    "trunc_continue": true,
+    "episode_cap_usd": 5.0,
+    "episode_wall_s": 7200,
+    "stall_rule": false,
+    "system_prompt": "cartographer-province-vi-native"
+  },
+  "expect": {
+    "reasoning": true
+  },
+  "sources": {
+    "provider": "user request 2026-12-09: base think-on on the same bf16 model as the think-off arms (the HF/Nebius 150/200 was 4-bit)",
+    "model": "competition track ft-hf, chosen 2026-12-03",
+    "precision": "bf16 weights on our own server - removes the NVFP4 caveat of qwen-think-on-hf",
+    "temperature": "Qwen3.8-27B model card, thinking mode: temperature=1.0 (fetched 2026-12-04). NOTE: the Dec 4 gate used 0.6 from older Qwen3 advice: a wrong default this sheet now catches",
+    "top_p": "model card, thinking mode: top_p=0.95",
+    "top_k": "model card, thinking mode: top_k=20",
+    "min_p": "model card, thinking mode: min_p=0.0",
+    "presence_penalty": "model card, thinking mode: presence_penalty=0.0",
+    "repetition_penalty": "model card: repetition_penalty=1.0",
+    "chat_template_kwargs": "model card: enable_thinking=True (sent explicitly because Nebius drops thinking when tools are sent); preserve_thinking=True is the card's default and its advice for agents. reasoning_effort is NOT sent: card default xhigh",
+    "max_tokens": "our choice: card sets no output cap (reasoning up to 262,144). 65,536 so a reply is almost never cut; billing is per generated token, so a high cap costs nothing unless used. Cut replies are counted and reported | own server serves the model's full 262144 context (2026-12-09: at 131072, 3 long episodes 400-ed with prompt+65536 > context)",
+    "retry_max_tokens": "our choice: 0 = no re-send at a bigger cap (the old 16k->32k re-send paid for the cut reply twice)",
+    "read_timeout_s": "our choice: 1200 s so long replies are not faked into failures (60 s did that, fixed 2026-12-03); must equal DEFAULT_READ_TIMEOUT_S in client.py, pre-flight checks",
+    "tool_budget": "our choice, evidence-based 2026-12-04: same 60 as the think-off sheet so every arm of the comparison and exam runs under one budget. Every thinking-on gate pass finished in 5-10 turns (max ~48 calls at 8/turn); of all 56 recorded passes across stages, all but one temp-0 outlier used <=53 calls",
+    "per_turn": "our choice: up to 8 tool calls per reply, so batching reads is never penalised (Stage A fairness check)",
+    "keep_reasoning": "model card: Qwen3.8 keeps thinking from all past turns by default (preserve_thinking) and recommends it for agents; we send each turn's reasoning back as reasoning_content",
+    "trunc_continue": "our choice: a reply cut at the length cap is a server limit, not a task failure; the model is told to continue (4 cuts end the attempt, graded on its end state). Reviewer-agreed 2026-12-04",
+    "episode_cap_usd": "our choice 2026-12-09: 5.0 list = same pure runaway stop as qwen-eval.json (own GPU, the cap must never grade); HF run's max episode was $1.20 list",
+    "episode_wall_s": "our choice 2026-12-09: 2 h infrastructure stop - own H200 decodes ~30 tok/s per reply at 24-wide (Nebius was far faster), so the 1 h stop could cut genuine long thinking-on episodes",
+    "stall_rule": "off: both reviewers (2026-12-04) said an outside stop rule must not shape official numbers",
+    "system_prompt": "Cartographer Province VI standard repo-repair prompt, unchanged from the frozen entry; any extra line is a named arm, recorded in the run config"
+  }
+}

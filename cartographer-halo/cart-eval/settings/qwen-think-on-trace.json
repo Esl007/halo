@@ -1,0 +1,60 @@
+{
+  "name": "qwen-think-on-trace",
+  "purpose": "Teacher (thinking ON, maker's settings) with the trace tool enabled, on repos the teacher FAILED during datagen: does the tool rescue failures, and how does the model use it? Wins double as teacher demonstrations.",
+  "provider": "nebius",
+  "model": "Qwen/Qwen3.8-27B",
+  "precision": "NVFP4 4-bit (Nebius serverless)",
+  "request": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "chat_template_kwargs": {
+      "enable_thinking": true,
+      "preserve_thinking": true
+    }
+  },
+  "harness": {
+    "max_tokens": 65536,
+    "retry_max_tokens": 0,
+    "read_timeout_s": 1200,
+    "tool_budget": 60,
+    "per_turn": 8,
+    "keep_reasoning": true,
+    "trunc_continue": true,
+    "episode_cap_usd": 1.5,
+    "episode_wall_s": 3600,
+    "stall_rule": false,
+    "system_prompt": "cartographer-province-vi-native",
+    "trace_tool": true
+  },
+  "expect": {
+    "reasoning": true
+  },
+  "sources": {
+    "provider": "our choice: the only Qwen3.8-27B API credit we hold ($73 Nebius, 2026-12-04)",
+    "model": "competition track ft-hf, chosen 2026-12-03",
+    "precision": "Nebius /v1/models lists the model as NVFP4. NOT bf16: numbers from this sheet steer decisions only; official before/after scores come from our own bf16 server",
+    "temperature": "Qwen3.8-27B model card, thinking mode: temperature=1.0 (fetched 2026-12-04). NOTE: the Dec 4 gate used 0.6 from older Qwen3 advice: a wrong default this sheet now catches",
+    "top_p": "model card, thinking mode: top_p=0.95",
+    "top_k": "model card, thinking mode: top_k=20",
+    "min_p": "model card, thinking mode: min_p=0.0",
+    "presence_penalty": "model card, thinking mode: presence_penalty=0.0",
+    "repetition_penalty": "model card: repetition_penalty=1.0",
+    "chat_template_kwargs": "model card: enable_thinking=True (sent explicitly because Nebius drops thinking when tools are sent); preserve_thinking=True is the card's default and its advice for agents. reasoning_effort is NOT sent: card default xhigh",
+    "max_tokens": "our choice: card sets no output cap (reasoning up to 262,144). 65,536 so a reply is almost never cut; billing is per generated token, so a high cap costs nothing unless used. Cut replies are counted and reported",
+    "retry_max_tokens": "our choice: 0 = no re-send at a bigger cap (the old 16k->32k re-send paid for the cut reply twice)",
+    "read_timeout_s": "our choice: 1200 s so long replies are not faked into failures (60 s did that, fixed 2026-12-03); must equal DEFAULT_READ_TIMEOUT_S in client.py, pre-flight checks",
+    "tool_budget": "our choice, evidence-based 2026-12-04: same 60 as the think-off sheet so every arm of the comparison and exam runs under one budget. Every thinking-on gate pass finished in 5-10 turns (max ~48 calls at 8/turn); of all 56 recorded passes across stages, all but one temp-0 outlier used <=53 calls",
+    "per_turn": "our choice: up to 8 tool calls per reply, so batching reads is never penalised (Stage A fairness check)",
+    "keep_reasoning": "model card: Qwen3.8 keeps thinking from all past turns by default (preserve_thinking) and recommends it for agents; we send each turn's reasoning back as reasoning_content",
+    "trunc_continue": "our choice: a reply cut at the length cap is a server limit, not a task failure; the model is told to continue (4 cuts end the attempt, graded on its end state). Reviewer-agreed 2026-12-04",
+    "episode_cap_usd": "our choice: generous $1.50 list per attempt as an infrastructure stop. To be reset to 1.5x the most expensive SUCCESS once the first batch exists; hits are reported, never counted as model failures",
+    "episode_wall_s": "our choice: 60 min per attempt, an infrastructure stop well above the slowest attempt seen",
+    "stall_rule": "off: both reviewers (2026-12-04) said an outside stop rule must not shape official numbers",
+    "system_prompt": "Cartographer Province VI standard repo-repair prompt, unchanged from the frozen entry; any extra line is a named arm, recorded in the run config",
+    "trace_tool": "our choice 2026-12-06: the trace tool (env.py, gated by HALO_TRACE_TOOL) shows one visible test's full call tree with args and returns; enabled here to test whether the teacher uses it and whether it rescues datagen failures before GRPO bets on it. Probe pilot precedent (0/16 untrained) says tools must earn their slot"
+  }
+}
