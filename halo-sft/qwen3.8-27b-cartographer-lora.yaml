@@ -13,8 +13,8 @@ text_only_model: true                  # text tower only; merge-peft-adapters + 
 attn_implementation: flash_attention_2
 
 # --- Dataset ---
-dataset:
-- ./data-baked                        # build_dataset.py -> train/test.jsonl, baked by Halo's prepare_dataset.py
+dataset: ./data-baked                  # a single path, not a list: only a path string is probed for Halo's
+                                       # pre-processed stamp (halo/data/sources/loading.py). build_dataset.py -> train/test.jsonl, baked by Halo's prepare_dataset.py
                                      # with the same knobs as below (modal_halo_sft.py::prep, PREP_KNOBS)
 conversation_field: messages
 tools_field: tools
