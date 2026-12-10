@@ -123,7 +123,7 @@ finetune:
   generated_with: ["nebius: Qwen/Qwen3.8-27B", "modal: Qwen/Qwen3.8-27B"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "cd cartographer-halo/cart-eval && python scripts/halo_eval.py --model <model> --seed <seed>"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "cartographer-halo/cart-eval/results/halo-map/exam-manifest.json (200 frozen items; the repos are generated from these seeds by cartographer-halo/cart-eval/cartographer)"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/ZekeEsl007/status/2131116597209416104"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
