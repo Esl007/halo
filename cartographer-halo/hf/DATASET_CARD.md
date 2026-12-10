@@ -14,8 +14,8 @@ size_categories:
 
 # Thinking-off repo-repair lessons for Qwen3.8-27B
 
-**Made for the White Circle Halo Competition** (track `ft-hf`). This is the FULL training set of Esl007/qwen3.8-27b-cartographer-halo.
-Team lead: @Esl007. Writeup: https://huggingface.co/spaces/Esl007/cartographer-halo
+**Made for the White Circle Halo Competition** (track `ft-hf`). This is the FULL training set of Easy009/qwen3.8-27b-cartographer-halo.
+Team lead: @Esl007. Writeup: https://huggingface.co/spaces/Easy009/cartographer-halo
 
 629 multi-turn tool-use conversations (`train` 579, `test` 50, split by `task_seed % 10 == 0`). Each is a graded,
 passing attempt at repairing a bug in a small synthetic multi-file Python repository: the model reads files, edits,
