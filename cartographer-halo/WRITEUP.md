@@ -14,7 +14,7 @@ On our frozen 200-repo exam, all runs on our own bf16 vLLM servers:
 | Model (thinking OFF unless stated) | Passes /200 (mean of 3 seeds) | Output tokens per repo |
 |---|---|---|
 | Base Qwen3.8-27B | 6.7 (3.3%) | ~4.6k |
-| **Halo SFT (submitted)** | **{HALO_MEAN} ({HALO_PCT}%)**, seeds {HALO_SEEDS} | {HALO_TOK} |
+| **Halo SFT (submitted)** | **149.0 (74.5%)**, seeds 148/143/156 | ~4.3k |
 | Base Qwen3.8-27B, thinking ON (1 seed) | 144 (72%) | ~30.0k |
 
 ## The task and the eval
@@ -69,20 +69,25 @@ Frozen 200-repo exam, thinking off, maker's instruct sampling, own bf16 vLLM ser
 
 | kind (passes /25, mean) | Base | sft (pre-Halo) | GRPO r3 (pre-Halo) | **Halo SFT** | Base thinking ON (1 seed) |
 |---|---|---|---|---|---|
-| base | 1.0 | 20.3 | 19.7 | {H_base} | 20 |
-| mod8 | 1.0 | 15.7 | 18.7 | {H_mod8} | 18 |
-| mod12 | 1.0 | 15.3 | 17.0 | {H_mod12} | 22 |
-| dist3 | 0.3 | 16.3 | 19.0 | {H_dist3} | 19 |
-| lookalike | 1.7 | 20.3 | 22.7 | {H_lookalike} | 22 |
-| clone | 0.7 | 20.0 | 22.0 | {H_clone} | 18 |
-| distractors | 1.0 | 20.7 | 19.0 | {H_distractors} | 20 |
-| two_bugs | 0.0 | 10.0 | 8.3 | {H_two_bugs} | 5 |
-| **TOTAL /200** | **6.7** | **138.7** | **146.3** | **{HALO_MEAN}** | **144** |
+| base | 1.0 | 20.3 | 19.7 | 20.0 | 20 |
+| mod8 | 1.0 | 15.7 | 18.7 | 19.3 | 18 |
+| mod12 | 1.0 | 15.3 | 17.0 | 16.7 | 22 |
+| dist3 | 0.3 | 16.3 | 19.0 | 17.0 | 19 |
+| lookalike | 1.7 | 20.3 | 22.7 | 21.0 | 22 |
+| clone | 0.7 | 20.0 | 22.0 | 22.7 | 18 |
+| distractors | 1.0 | 20.7 | 19.0 | 21.0 | 20 |
+| two_bugs | 0.0 | 10.0 | 8.3 | 11.3 | 5 |
+| **TOTAL /200** | **6.7** | **138.7** | **146.3** | **149.0** | **144** |
 
-- Seeds: base 11/6/3, sft 143/131/142, GRPO r3 152/141/146, Halo SFT {HALO_SEEDS}.
-- Thinking ON on the same bf16 weights scores 144 at ~30k output tokens per repo; the thinking-off models use ~4.7k.
-  An earlier thinking-on run through Nebius's 4-bit serving scored 150.
-- Two-bug repos stay the weak kind for every model, thinking-on included (5/25): the model fixes one bug and stops.
+- Seeds: base 11/6/3, sft 143/131/142, GRPO r3 152/141/146, Halo SFT 148/143/156.
+- Halo SFT vs the pre-Halo sft model, repo by repo over the 3 seeds: 93 wins, 62 losses (sign test p ~ 0.016). Halo
+  SFT vs GRPO r3: 79 wins, 71 losses (p ~ 0.57), a tie: training on the GRPO policy's own wins carried its gain into
+  the Halo model. Repos passed in at least 2 of 3 seeds: base 2, sft 149, GRPO r3 153, Halo SFT 156.
+- Thinking ON on the same bf16 weights scores 144 at ~30k output tokens per repo; Halo SFT with thinking off uses
+  ~4.3k (base 4.6k, sft 4.7k, GRPO r3 4.8k). An earlier thinking-on run through Nebius's 4-bit serving scored 150.
+- Two-bug repos stay the weakest kind for every model: Halo SFT 11.3/25 is the best of them, thinking-on 5/25.
+  The typical failure is fixing one bug and stopping.
+- Per-repo verdicts and token counts of every run: `cartographer-halo/results/exam-results.json`.
 
 ## How to reproduce
 
@@ -110,7 +115,7 @@ cd cartographer-halo/cart-eval && python scripts/halo_eval.py --model {HF_MODEL}
 ## Platforms used
 
 - **Modal:** all serving, training and evaluation on our own bf16 GPUs (H100/H200): vLLM servers for self-imitation
-  data and the exams, the pre-Halo SFT and GRPO runs, and the Halo SFT run, merge and exam. About ${MODAL_TOTAL} of
+  data and the exams, the pre-Halo SFT and GRPO runs, and the Halo SFT run, merge and exam. About $218 of
   Modal credit.
 - **Nebius Token Factory:** the thinking-on teacher (Qwen3.8-27B) for the 135 teacher lessons, and the early capability
   mapping runs. About $99 of credit.

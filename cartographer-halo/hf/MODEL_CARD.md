@@ -27,7 +27,7 @@ off**.
 | Model | Passes /200 (mean) |
 |---|---|
 | Qwen3.8-27B, thinking off | 6.7 |
-| **This model, thinking off** | **{HALO_MEAN}** |
+| **This model, thinking off** | **149.0** |
 | Qwen3.8-27B, thinking on (1 seed) | 144 |
 
 Per-kind results, the eval command and the method are in the writeup and in the code:
