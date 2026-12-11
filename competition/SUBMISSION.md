@@ -40,7 +40,7 @@ dist3 0.3 -> 17.0, lookalike 1.7 -> 21.0, clone 0.7 -> 22.7, distractors 1.0 -> 
 cd cartographer-halo/cart-eval && python scripts/halo_eval.py --model Easy009/qwen3.8-27b-cartographer-halo --seed 0
 ```
 
-One GPU node with vLLM (we measured on H200); run it for seeds 0, 1 and 2, and with `--model Qwen/Qwen3.8-27B` for the
+One GPU node with vLLM: it runs as is in Halo's public vLLM image `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1` (checked on H200 with the published checkpoint); run it for seeds 0, 1 and 2, and with `--model Qwen/Qwen3.8-27B` for the
 base. Training: `halo launch sft halo-sft/qwen3.8-27b-cartographer-lora.yaml -n 1` on one H200 (data from
 `halo-sft/build_dataset.py`, baked by `halo-sft/modal_halo_sft.py::prep`).
 
